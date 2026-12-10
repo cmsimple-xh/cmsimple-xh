@@ -164,9 +164,11 @@ class Controller
     }
 
     /**
-     * Handles login requests.
+     * Makes a string unrecognizable.
+     * 
+     * Replaces every other character with *.
      *
-     * @param string $keycut The password used to log in.
+     * @param string $keycut.
      *
      * @return string
      */
