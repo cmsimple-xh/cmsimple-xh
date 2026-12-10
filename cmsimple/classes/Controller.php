@@ -166,6 +166,18 @@ class Controller
     /**
      * Handles login requests.
      *
+     * @param string $keycut The password used to log in.
+     *
+     * @return string
+     */
+    public function concealPw(string $keycut): string
+    {
+        return preg_replace('/(.)(.)/u', '$1*', $keycut);
+    }
+
+    /**
+     * Handles login requests.
+     *
      * @return void
      */
     public function handleLogin()
@@ -173,6 +185,11 @@ class Controller
         global $f, $pth, $keycut, $login, $adm, $edit, $cf;
 
         $pwLockFile = $pth['folder']['downloads'] . '.defaultpw.lock';
+
+        $serverRemoteAddress = $_SERVER['REMOTE_ADDR'];
+        if ($cf['privacy']['anonymize_ip'] != '') {
+            $serverRemoteAddress = XH_anonymizeIp($serverRemoteAddress);
+        }
 
         if (password_verify($keycut, $cf['security']['password'])) {
             $maxRemainingTime = (int)$cf['password']['max_remaining_time'];
@@ -198,7 +215,7 @@ class Controller
                 $_SESSION['xh_user_agent'] = md5($_SERVER['HTTP_USER_AGENT']);
                 $adm = true;
                 $edit = true;
-                $written = XH_logMessage('info', 'XH', 'login', 'login from ' . $_SERVER['REMOTE_ADDR']);
+                $written = XH_logMessage('info', 'XH', 'login', 'login from ' . $serverRemoteAddress);
                 if (!$written) {
                     e('cntwriteto', 'log', $pth['file']['log']);
                 }
@@ -219,9 +236,13 @@ class Controller
         } else {
             $login = null;
             $f = 'xh_login_failed';
-            XH_logMessage('warning', 'XH', 'login', 'login with: "' . $keycut
+            $keycut4Log = $keycut;
+            if ($cf['privacy']['conceal_pw'] != '') {
+                $keycut4Log = $this->concealPw($keycut);
+            }
+            XH_logMessage('warning', 'XH', 'login', 'login with: "' . $keycut4Log
                                                                     . '" failed from '
-                                                                    . $_SERVER['REMOTE_ADDR']);
+                                                                    . $serverRemoteAddress);
         }
     }
 

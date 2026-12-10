@@ -48,6 +48,8 @@ $mcf['validate']['mailto']="+bool";
 $mcf['validate']['tel']="+bool";
 $mcf['validate']['redir']="+enum:0,1,2,3";
 $mcf['debug']['log']="+bool";
+$mcf['privacy']['anonymize_ip']="+bool";
+$mcf['privacy']['conceal_pw']="+bool";
 /* Hide due to renaming of variables after update from 1.7.x */
 $mcf['link']['mailto']="hidden";
 $mcf['link']['tel']="hidden";

@@ -63,3 +63,5 @@ $cf['validate']['mailto']="true";
 $cf['validate']['tel']="true";
 $cf['validate']['redir']="0";
 $cf['debug']['log']="";
+$cf['privacy']['anonymize_ip']="true";
+$cf['privacy']['conceal_pw']="true";
