@@ -302,7 +302,8 @@ class LinkChecker
             if (curl_exec($ch) !== false) {
                 $headers = curl_getinfo($ch);
             }
-            curl_close($ch);
+            // if can be removed if the minimum requirement for XH is PHP 8
+            PHP_VERSION_ID >= 80000 ? ($ch = null) : curl_close($ch);
             if (!empty($headers['http_code'])) {
                 return (int) $headers['http_code'];
             }

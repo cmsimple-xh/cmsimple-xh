@@ -238,10 +238,12 @@ function XH_isAccessProtected($path)
         curl_setopt($curl, CURLOPT_MAXREDIRS, 1);
         if (curl_exec($curl)) {
             $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-            curl_close($curl);
+            // if can be removed if the minimum requirement for XH is PHP 8
+            PHP_VERSION_ID >= 80000 ? ($curl = null) : curl_close($curl);
             return $status >= 400 && $status < 500;
         }
-        curl_close($curl);
+        // if can be removed if the minimum requirement for XH is PHP 8
+        PHP_VERSION_ID >= 80000 ? ($curl = null) : curl_close($curl);
     }
     $defaultContext = stream_context_set_default(
         array('http' => array('method' => 'HEAD', 'timeout' => 5))
