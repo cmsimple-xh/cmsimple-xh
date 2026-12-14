@@ -2592,3 +2592,28 @@ function XH_canonicalLink()
     }
     return '<link rel="canonical" href="' . XH_hsc($url) . '">' . PHP_EOL;
 }
+
+/**
+ * Returns an anonymized IP address
+ *
+ * @param string (full IP address)
+ *
+ * @return string
+ *
+ * @since 1.8.1
+ */
+function XH_anonymizeIp(string $ip): string
+{
+    // IPv4: Replace the last octet:
+    // i.e. 12.214.31.144 -> 12.214.31.0
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+        return preg_replace('/[0-9]+\z/', '0', $ip);
+    }
+    // IPv6: Replace the last blocks:
+    // i.e. 80af:19cf:97ef:4797:8367:43b:d58d:5bab -> 80af:19cf:97ef:4797:8367:43b:0:0
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
+        return preg_replace('/[\da-f]*:[\da-f]*$/i', '0:0', $ip);
+    }
+
+    return $ip;
+}
