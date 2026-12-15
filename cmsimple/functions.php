@@ -1389,7 +1389,7 @@ function loginforms()
             . '<form id="login" name="login" action="' . $sn . '?' . $su
             . '" method="post">'
             . '<input type="hidden" name="login" value="true">'
-            . '<input type="password" name="keycut" id="passwd" value="">'
+            . '<input type="password" name="keycut" id="passwd" value="" autofocus>'
             . ' '
             . '<input type="submit" name="submit" id="submit" value="'
             . $tx['menu']['login'] . '">'

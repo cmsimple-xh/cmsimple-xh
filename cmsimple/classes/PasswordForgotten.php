@@ -66,7 +66,7 @@ class PasswordForgotten
                 $o .= '<p>' . $tx['password_forgotten']['request'] . '</p>'
                 . '<form name="xh_forgotten" action="' . $sn . '?&function=forgotten"'
                 . ' method="post">'
-                . '<input type="text" name="xh_email">'
+                . '<input type="text" name="xh_email" autofocus>'
                 . '<input type="submit" class="submit" value="Send Reminder">'
                 . '</form>';
         }
