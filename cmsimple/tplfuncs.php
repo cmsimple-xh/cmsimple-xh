@@ -53,7 +53,7 @@ function XH_renderNextLink()
  */
 function head()
 {
-    global $title, $cf, $pth, $tx;
+    global $title, $cf, $pth, $tx, $hjs;
 
     $t = XH_title($cf['site']['title'], $title);
     $t = '<title>' . strip_tags($t) . '</title>' . "\n";
@@ -71,11 +71,11 @@ function head()
             . '<!-- plugins: ' . $plugins . ' -->' . "\n";
     }
     if ($cf['head']['links'] == 'true') {
-        $o .= XH_renderPrevLink() . XH_renderNextLink() . PHP_EOL;
+        $o .= XH_renderPrevLink() . XH_renderNextLink() . "\n";
     }
     $o .= '<link rel="stylesheet" href="' . XH_pluginStylesheet()
-        . '" type="text/css">' . PHP_EOL
-        . '<!--$hjs here-->' // $hjs replacement
+        . '" type="text/css">' . "\n"
+        . '<!--$hjs start -->' . $hjs . '<!-- $hjs end -->' // $hjs replacement
         . '<link rel="stylesheet" href="' . $pth['file']['stylesheet']
         . '" type="text/css">' . "\n";
     return $o;

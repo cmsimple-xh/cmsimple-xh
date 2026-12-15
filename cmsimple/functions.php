@@ -444,7 +444,7 @@ function XH_finalCleanUp($html)
     }
 
     if (!empty($hjs)) {
-        $html = str_replace('<!--$hjs here-->', $hjs, $html);
+        $html = preg_replace('/<!--\$hjs start -->.*<!-- \$hjs end -->/s', $hjs, $html);
     }
     if (!empty($bjs)) {
         $html = str_replace('</body', "$bjs\n</body", $html);
