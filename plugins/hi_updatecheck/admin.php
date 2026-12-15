@@ -1,15 +1,11 @@
 <?php
 
 /*
- * @version $Id: admin.php 257 2015-03-14 17:01:30Z hi $
- */
-
-/*
  * ==================================================================
  * Update-Check-Plugin for CMSimple_XH
  * ==================================================================
- * Version:    1.6.1
- * Build:      2024120301
+ * Version:    1.6.2
+ * Build:      2026121501
  * Copyright:  Holger Irmler
  * Email:      CMSimple@HolgerIrmler.de
  * Website:    http://CMSimple.HolgerIrmler.de
@@ -33,8 +29,8 @@ if (defined('CMSIMPLE_RELEASE')) {
     return;
 }
 
-define('UPD_VERSION', '1.6.1');
-define('UPD_DATE', '2024-12-03');
+define('UPD_VERSION', '1.6.2');
+define('UPD_DATE', '2026-12-15');
 
 //Path to core-Versioninfo
 define('CMSIMPLE_XH_VERSIONINFO', 'https://www.cmsimple-xh.org/userfiles/downloads/versioninfo/cmsimple_xh-version.nfo');
@@ -106,7 +102,7 @@ function hi_updateVersion() {
             . '<img src="' . $pth['folder']['plugins'] . 'hi_updatecheck/images/software-update-icon.png" class="upd_plugin_icon">'
             . '<p>Version: ' . UPD_VERSION . ' - ' . UPD_DATE . '</p>' . "\n"
             . '<p>Copyright &copy;2013-2023 <a href="http://cmsimple.holgerirmler.de/">Holger Irmler</a> - all rights reserved<br>'
-            . '<p>Copyright &copy;2014 <a href="https://www.cmsimple-xh.org/?About-CMSimple_XH/The-XH-Team">CMSimple_XH developers</a><br>'
+            . '<p>Copyright &copy;2024 <a href="https://www.cmsimple-xh.org/?About-CMSimple_XH/The-XH-Team">CMSimple_XH developers</a><br>'
             . '<p class="upd_license">License: GPL3</p>' . "\n"
             . '<p class="upd_license">THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR'
             . ' IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,'

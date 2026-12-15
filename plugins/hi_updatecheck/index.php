@@ -1,15 +1,11 @@
 <?php
 
 /*
- * @version $Id: admin.php 257 2015-03-14 17:01:30Z hi $
- */
-
-/*
  * ==================================================================
  * Update-Check-Plugin for CMSimple_XH
  * ==================================================================
- * Version:    1.6.1
- * Build:      2024120301
+ * Version:    1.6.2
+ * Build:      2026121501
  * Copyright:  Holger Irmler
  * Email:      CMSimple@HolgerIrmler.de
  * Website:    http://CMSimple.HolgerIrmler.de

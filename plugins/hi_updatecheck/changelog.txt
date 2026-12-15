@@ -1,3 +1,8 @@
+Version 1.6.2
+Changes for PHP version 8.5 and later
+Fix potential fatal errors in quick info
+Fix copyright year in admin.php
+
 Version 1.6.1
 Translation errors in de.php
 Extended error output
