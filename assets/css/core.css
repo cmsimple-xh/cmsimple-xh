@@ -730,6 +730,9 @@ body.xh_login input {
 	box-sizing: border-box !important;
 	margin: 0 0 .5em 0 !important;
 }
+body.xh_login input:focus {
+    margin-right: 2px !important;
+}
 body.xh_login input[type="submit"] {
 	font: normal 15px/1.25em system-ui, sans-serif !important;
 	color: #000 !important;

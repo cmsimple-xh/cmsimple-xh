@@ -1370,11 +1370,10 @@ function XH_logMessage($type, $module, $category, $description)
  */
 function loginforms()
 {
-    global $cf, $tx, $onload, $f, $o, $s, $sn, $su, $u, $title, $xh_publisher;
+    global $cf, $tx, $f, $o, $s, $sn, $su, $u, $title, $xh_publisher;
 
     if ($f == 'login' || $f == 'xh_login_failed' || $f == 'xh_login_pw_expired') {
         $cf['meta']['robots'] = "noindex";
-        $onload .= 'document.forms[\'login\'].elements[\'keycut\'].focus();';
         if ($f == 'xh_login_failed') {
             $message = XH_message('fail', $tx['login']['failure']);
         } elseif ($f == 'xh_login_pw_expired') {
@@ -1728,7 +1727,7 @@ function XH_builtinTemplate($bodyClass)
     $content = XH_convertPrintUrls(content());
     echo '<head>', "\n" . head(),
         '<meta name="robots" content="noindex">', "\n",
-        '</head>', "\n", '<body class="', $bodyClass,'"', onload(), '>', "\n",
+        '</head>', "\n", '<body class="', $bodyClass, '"', '>', "\n",
         $content, $bjs, '</body>', "\n", '</html>', "\n";
     if (isset($_XH_csrfProtection)) {
         $_XH_csrfProtection->store();
