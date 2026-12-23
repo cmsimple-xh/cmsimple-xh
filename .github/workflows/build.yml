@@ -27,3 +27,4 @@ jobs:
         with:
           name: CMSimple_XH-${{github.event.inputs.version}}
           path: artifacts
+          include-hidden-files: true
